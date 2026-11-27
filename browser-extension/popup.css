@@ -1,0 +1,494 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 380px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #0F0E17 0%, #1A1926 100%);
+    color: #FFFFFF;
+}
+
+.container {
+    padding: 16px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    font-size: 24px;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #6C63FF, #FF6584);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.settings-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.settings-btn:hover {
+    background: rgba(108, 99, 255, 0.2);
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    color: #A0A0B0;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(26, 25, 38, 0.8);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #6C63FF;
+    box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6C63FF, #FF6584);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(108, 99, 255, 0.2);
+    color: #6C63FF;
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    margin-top: 8px;
+}
+
+.btn-secondary:hover {
+    background: rgba(108, 99, 255, 0.3);
+}
+
+.btn-large {
+    padding: 14px;
+    font-size: 16px;
+}
+
+/* User Info */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.logout-btn {
+    margin-left: auto;
+    background: rgba(255, 101, 132, 0.2);
+    border: none;
+    padding: 4px 12px;
+    border-radius: 8px;
+    color: #FF6584;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 101, 132, 0.3);
+}
+
+/* Page Info */
+.page-info {
+    background: rgba(26, 25, 38, 0.6);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.page-info h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.url-text {
+    font-size: 11px;
+    color: #A0A0B0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Options */
+.options, .ai-options {
+    margin-bottom: 12px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #A0A0B0;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.checkbox input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Status Message */
+.status-message {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.status-message.success {
+    background: rgba(0, 210, 106, 0.2);
+    color: #00D26A;
+    border: 1px solid rgba(0, 210, 106, 0.3);
+}
+
+.status-message.error {
+    background: rgba(255, 101, 132, 0.2);
+    color: #FF6584;
+    border: 1px solid rgba(255, 101, 132, 0.3);
+}
+
+.status-message.loading {
+    background: rgba(108, 99, 255, 0.2);
+    color: #6C63FF;
+}
+
+/* Help Text */
+.help-text {
+    text-align: center;
+    font-size: 12px;
+    color: #A0A0B0;
+    margin-top: 12px;
+}
+
+.help-text a {
+    color: #6C63FF;
+    text-decoration: none;
+}
+
+.help-text a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(108, 99, 255, 0.2);
+    text-align: center;
+    font-size: 10px;
+    color: #A0A0B0;
+}
+
+/* Settings */
+.settings-state h3 {
+    margin-bottom: 16px;
+}
+
+/* Add these styles to existing popup.css */
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    background: rgba(26, 25, 38, 0.6);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.tab {
+    flex: 1;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: #A0A0B0;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, #6C63FF, #FF6584);
+    color: white;
+}
+
+/* Screenshot Options */
+.screenshot-options {
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #A0A0B0;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.radio:last-child {
+    margin-bottom: 0;
+}
+
+.radio input {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+/* Image Preview */
+.image-preview {
+    position: relative;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(26, 25, 38, 0.6);
+}
+
+.image-preview img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+}
+
+.clear-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 101, 132, 0.8);
+}
+
+
+/* Attached Images Styles */
+.attached-images {
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.attached-images label {
+    font-size: 12px;
+    color: #6C63FF;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.image-preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.image-preview-item {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 101, 132, 0.9);
+    border: none;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Selected Images Preview */
+.selected-images-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    min-height: 80px;
+}
+
+.selected-image-card {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #6C63FF;
+}
+
+.selected-image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-selected-image {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 101, 132, 0.9);
+    border: none;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Note Selection */
+.note-selection {
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.note-selection label {
+    display: block;
+    font-size: 12px;
+    color: #A0A0B0;
+    margin-bottom: 6px;
+}
+
+.note-select {
+    width: 100%;
+    padding: 8px 12px;
+    background: rgba(26, 25, 38, 0.8);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.note-select:focus {
+    outline: none;
+    border-color: #6C63FF;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    background: rgba(26, 25, 38, 0.8);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #6C63FF;
+}

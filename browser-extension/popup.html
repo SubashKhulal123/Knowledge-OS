@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge OS Extension</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Knowledge OS</span>
+            </div>
+            <button id="settingsBtn" class="settings-btn">⚙️</button>
+        </div>
+
+        <!-- Login State -->
+        <div id="loginState" class="login-state">
+            <div class="input-group">
+                <label>API URL</label>
+                <input type="text" id="apiUrl" placeholder="http://localhost:5000/api" value="http://localhost:5000/api">
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+            <button id="loginBtn" class="btn btn-primary">Login</button>
+            <p class="help-text">Don't have an account? <a href="#" id="registerLink">Register</a></p>
+        </div>
+
+        <!-- Register State -->
+        <div id="registerState" class="register-state" style="display: none;">
+            <div class="input-group">
+                <label>API URL</label>
+                <input type="text" id="regApiUrl" placeholder="http://localhost:5000/api" value="http://localhost:5000/api">
+            </div>
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="regName" placeholder="Your Name">
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="your@email.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="••••••••">
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="regConfirmPassword" placeholder="••••••••">
+            </div>
+            <button id="registerBtn" class="btn btn-primary">Register</button>
+            <p class="help-text">Already have an account? <a href="#" id="loginLink">Login</a></p>
+        </div>
+
+        <!-- Main App State -->
+        <div id="appState" class="app-state" style="display: none;">
+            <div class="user-info">
+                <span>👤</span>
+                <span id="userName">User</span>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button id="tabContent" class="tab active">📄 New Note</button>
+                <button id="tabImages" class="tab">🖼️ Add Images</button>
+                <button id="tabScreenshot" class="tab">📸 Screenshot</button>
+            </div>
+
+            <!-- New Note Tab (Unified) -->
+            <div id="contentTab" class="tab-content">
+                <div class="page-info">
+                    <h3 id="pageTitle">Loading...</h3>
+                    <p id="pageUrl" class="url-text"></p>
+                </div>
+
+                <!-- Attached Images Preview -->
+                <div id="attachedImages" class="attached-images" style="display: none;">
+                    <label>📸 Attached Images</label>
+                    <div id="imagePreviewList" class="image-preview-list"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Title</label>
+                    <input type="text" id="noteTitle" placeholder="Note title (auto-generated from page)">
+                </div>
+
+                <div class="input-group">
+                    <label>Content</label>
+                    <textarea id="noteContent" rows="4" placeholder="Your notes..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="tags" placeholder="javascript, react, tutorial">
+                </div>
+
+                <div class="options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="autoExtract"> Auto-extract page content
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="addToFavorites"> Add to Favorites
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="readLater"> Read Later
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="generateTags"> 🤖 Auto-generate tags
+                    </label>
+                </div>
+
+                <button id="saveNoteBtn" class="btn btn-primary btn-large">
+                    💾 Save Note
+                </button>
+            </div>
+
+            <!-- Add Images Tab -->
+            <div id="imagesTab" class="tab-content" style="display: none;">
+                <div class="page-info">
+                    <h3>Add Images to Note</h3>
+                    <p class="url-text">Select images from the page or upload your own</p>
+                </div>
+
+                <!-- Selected Images Preview -->
+                <div id="selectedImagesPreview" class="selected-images-preview"></div>
+
+                <div class="button-group">
+                    <button id="selectFromPageBtn" class="btn btn-secondary">
+                        🖱️ Select Image from Page
+                    </button>
+                    <button id="uploadImageBtn" class="btn btn-secondary">
+                        📁 Upload Image
+                    </button>
+                    <input type="file" id="imageFileInput" accept="image/*" multiple style="display: none;">
+                </div>
+
+                <!-- Note Selection (attach to existing or create new) -->
+                <div class="note-selection">
+                    <label>Attach to:</label>
+                    <select id="attachToNote" class="note-select">
+                        <option value="new">✨ Create New Note</option>
+                        <option value="existing">📝 Existing Note (select below)</option>
+                    </select>
+                    
+                    <div id="existingNoteSelect" style="display: none;">
+                        <label>Select Note:</label>
+                        <select id="existingNoteList" class="note-select">
+                            <option value="">Loading your notes...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Tags to add (comma separated)</label>
+                    <input type="text" id="imageTags" placeholder="football, kaka, brazil">
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="imageAddToFavorites"> Add to Favorites
+                </label>
+
+                <button id="attachImagesBtn" class="btn btn-primary btn-large">
+                    📎 Attach Images to Note
+                </button>
+            </div>
+
+            <!-- Screenshot Tab -->
+            <div id="screenshotTab" class="tab-content" style="display: none;">
+                <div class="page-info">
+                    <h3>Capture Screenshot</h3>
+                    <p class="url-text">Add screenshot to a note</p>
+                </div>
+
+                <div class="screenshot-options">
+                    <label class="radio">
+                        <input type="radio" name="captureMode" value="visible" checked> Visible Area Only
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="captureMode" value="full"> Full Page Screenshot
+                    </label>
+                </div>
+
+                <!-- Note Selection -->
+                <div class="note-selection">
+                    <label>Add screenshot to:</label>
+                    <select id="screenshotAttachTo" class="note-select">
+                        <option value="new">✨ Create New Note</option>
+                        <option value="existing">📝 Existing Note</option>
+                    </select>
+                    
+                    <div id="screenshotExistingSelect" style="display: none;">
+                        <label>Select Note:</label>
+                        <select id="screenshotNoteList" class="note-select">
+                            <option value="">Loading your notes...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Screenshot Title (optional)</label>
+                    <input type="text" id="screenshotTitle" placeholder="Screenshot description">
+                </div>
+
+                <div class="input-group">
+                    <label>Tags</label>
+                    <input type="text" id="screenshotTags" placeholder="screenshot, webpage">
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="screenshotAddToFavorites"> Add to Favorites
+                </label>
+
+                <button id="captureScreenshotBtn" class="btn btn-primary btn-large">
+                    📸 Capture & Attach Screenshot
+                </button>
+            </div>
+
+            <div id="statusMsg" class="status-message"></div>
+        </div>
+
+        <!-- Settings State -->
+        <div id="settingsState" class="settings-state" style="display: none;">
+            <h3>Settings</h3>
+            <div class="input-group">
+                <label>Default API URL</label>
+                <input type="text" id="settingsApiUrl" placeholder="http://localhost:5000/api">
+            </div>
+            <div class="input-group">
+                <label>Default Tags (comma separated)</label>
+                <input type="text" id="defaultTags" placeholder="web, article">
+            </div>
+            <div class="options">
+                <label class="checkbox">
+                    <input type="checkbox" id="autoExtractDefault"> Auto-extract content by default
+                </label>
+                <label class="checkbox">
+                    <input type="checkbox" id="showNotifications"> Show notifications on save
+                </label>
+            </div>
+            <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+            <button id="backBtn" class="btn btn-secondary">Back</button>
+        </div>
+
+        <div class="footer">
+            <span>Knowledge OS Extension v2.0</span>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html> 
